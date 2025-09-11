@@ -6,10 +6,10 @@ import java.util.Scanner;
 
 public class NameSorter {
 
-    private static String[] args;
 
-    static void main(String[] args) {
-        NameSorter.args = args;
+
+    public static void main(String[] args) {
+
 
         ArrayList<String> names = new ArrayList<>();
 

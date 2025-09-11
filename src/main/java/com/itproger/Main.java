@@ -3,10 +3,7 @@ package com.itproger;
 import java.util.Scanner;
 
 public class Main {
-    public static String[] args;
-
-    static void main(String[] args) {
-        Main.args = args;
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {

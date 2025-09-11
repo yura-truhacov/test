@@ -13,7 +13,7 @@ public class FactorialCalculator {
         return n * factorial(n - 1);
     }
 
-    static void main() {
+    public static void main(String[] args) {
 
         int number = 5;
         try {

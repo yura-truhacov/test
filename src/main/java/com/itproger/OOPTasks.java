@@ -61,17 +61,17 @@ public class OOPTasks {
     public record Rectangle(double width, double height) {
 
         public double calculateArea() {
-                return width * height;
-            }
-
-            public double calculatePerimeter() {
-                return 2 * (width + height);
-            }
-
-            public void printDetails() {
-                System.out.println("Width: " + width + ", Height: " + height);
-                System.out.println("Area: " + calculateArea());
-                System.out.println("Perimeter: " + calculatePerimeter());
-            }
+            return width * height;
         }
+
+        public double calculatePerimeter() {
+            return 2 * (width + height);
+        }
+
+        public void printDetails() {
+            System.out.println("Width: " + width + ", Height: " + height);
+            System.out.println("Area: " + calculateArea());
+            System.out.println("Perimeter: " + calculatePerimeter());
+        }
+    }
 }
