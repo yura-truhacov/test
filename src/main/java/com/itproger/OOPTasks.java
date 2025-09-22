@@ -18,14 +18,8 @@ public class OOPTasks {
             System.out.println(brand + " drove " + km + " km. Total mileage: " + mileage);
         }
 
-        public String getBrand() {
-            return brand;
-        }
-
-        public int getYear() {
-            return year;
-        }
-
+        public String getBrand() { return brand; }
+        public int getYear() { return year; }
     }
 
     public static class BankAccount {
@@ -58,7 +52,14 @@ public class OOPTasks {
         }
     }
 
-    public record Rectangle(double width, double height) {
+    public static class Rectangle {
+        private final double width;
+        private final double height;
+
+        public Rectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
 
         public double calculateArea() {
             return width * height;

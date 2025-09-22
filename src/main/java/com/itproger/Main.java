@@ -3,6 +3,7 @@ package com.itproger;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -18,7 +19,7 @@ public class Main {
             System.out.print("Choose a category (0-6): ");
 
             int category = scanner.nextInt();
-            scanner.nextLine();
+            scanner.nextLine(); // Очищуємо буфер
 
             switch (category) {
                 case 1:
@@ -41,7 +42,8 @@ public class Main {
                     break;
                 case 0:
                     System.out.println("Goodbye!");
-                    return;
+                    scanner.close();
+                    return; // Вихід з main
                 default:
                     System.out.println("Invalid choice. Try again.");
             }
@@ -49,7 +51,7 @@ public class Main {
     }
 
     private static void basicSyntaxMenu(Scanner scanner) {
-        BasicSyntaxTasks tasks = new BasicSyntaxTasks(scanner);
+        BasicSyntaxTasks tasks = new BasicSyntaxTasks();
 
         System.out.println("\n===== Basic Syntax Tasks =====");
         System.out.println("1. Greet User");
@@ -62,13 +64,29 @@ public class Main {
 
         switch (choice) {
             case 1:
-                tasks.greetUser();
+                System.out.print("Enter your name: ");
+                String name = scanner.nextLine();
+                System.out.println(tasks.greetUser(name));
                 break;
             case 2:
-                tasks.calculateCircleArea();
+                System.out.print("Enter radius: ");
+                double radius = scanner.nextDouble();
+                System.out.printf("Circle area: %.2f\n", tasks.calculateCircleArea(radius));
                 break;
             case 3:
-                tasks.temperatureConversion();
+                System.out.print("Choose conversion type (1:CtoF, 2:FtoC): ");
+                int convType = scanner.nextInt();
+                if (convType == 1) {
+                    System.out.print("Enter Celsius: ");
+                    double celsius = scanner.nextDouble();
+                    System.out.printf("%.2f°C = %.2f°F\n", celsius, tasks.celsiusToFahrenheit(celsius));
+                } else if (convType == 2) {
+                    System.out.print("Enter Fahrenheit: ");
+                    double fahrenheit = scanner.nextDouble();
+                    System.out.printf("%.2f°F = %.2f°C\n", fahrenheit, tasks.fahrenheitToCelsius(fahrenheit));
+                } else {
+                    System.out.println("Invalid conversion type.");
+                }
                 break;
             default:
                 System.out.println("Invalid choice.");
@@ -76,7 +94,7 @@ public class Main {
     }
 
     private static void conditionTasksMenu(Scanner scanner) {
-        ConditionTasks tasks = new ConditionTasks(scanner);
+        ConditionTasks tasks = new ConditionTasks();
 
         System.out.println("\n===== Condition Tasks =====");
         System.out.println("1. Check Even/Odd");
@@ -89,13 +107,23 @@ public class Main {
 
         switch (choice) {
             case 1:
-                tasks.checkEvenOdd();
+                System.out.print("Enter a number: ");
+                int number = scanner.nextInt();
+                System.out.println(tasks.checkEvenOdd(number));
                 break;
             case 2:
-                tasks.checkLeapYear();
+                System.out.print("Enter a year: ");
+                int year = scanner.nextInt();
+                System.out.println(tasks.checkLeapYear(year));
                 break;
             case 3:
-                tasks.simpleCalculator();
+                System.out.print("Enter first number: ");
+                double num1 = scanner.nextDouble();
+                System.out.print("Enter operator (+, -, *, /): ");
+                char operator = scanner.next().charAt(0);
+                System.out.print("Enter second number: ");
+                double num2 = scanner.nextDouble();
+                System.out.println(tasks.simpleCalculator(num1, operator, num2));
                 break;
             default:
                 System.out.println("Invalid choice.");
@@ -103,7 +131,7 @@ public class Main {
     }
 
     private static void loopTasksMenu(Scanner scanner) {
-        LoopTasks tasks = new LoopTasks(scanner);
+        LoopTasks tasks = new LoopTasks();
 
         System.out.println("\n===== Loop Tasks =====");
         System.out.println("1. Multiplication Table");
@@ -119,10 +147,19 @@ public class Main {
                 tasks.multiplicationTable();
                 break;
             case 2:
-                tasks.calculateFactorial();
+                System.out.print("Enter a number to calculate factorial: ");
+                int number = scanner.nextInt();
+                try {
+                    long factorial = tasks.calculateFactorial(number);
+                    System.out.println("Factorial of " + number + " = " + factorial);
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
                 break;
             case 3:
-                tasks.sumOfDigits();
+                System.out.print("Enter a number: ");
+                int num = scanner.nextInt();
+                System.out.println("Sum of digits: " + tasks.sumOfDigits(num));
                 break;
             default:
                 System.out.println("Invalid choice.");
@@ -130,7 +167,7 @@ public class Main {
     }
 
     private static void arrayTasksMenu(Scanner scanner) {
-        ArrayTasks tasks = new ArrayTasks(scanner);
+        ArrayTasks tasks = new ArrayTasks();
 
         System.out.println("\n===== Array Tasks =====");
         System.out.println("1. Find Min and Max");
@@ -143,13 +180,40 @@ public class Main {
 
         switch (choice) {
             case 1:
-                tasks.findMinMax();
+                System.out.print("Enter array size: ");
+                int size1 = scanner.nextInt();
+                int[] arr1 = new int[size1];
+                System.out.println("Enter array elements:");
+                for (int i = 0; i < size1; i++) {
+                    arr1[i] = scanner.nextInt();
+                }
+                int[] minMax = tasks.findMinMax(arr1);
+                System.out.println("Min: " + minMax[0] + ", Max: " + minMax[1]);
                 break;
             case 2:
-                tasks.reverseArray();
+                System.out.print("Enter array size: ");
+                int size2 = scanner.nextInt();
+                int[] arr2 = new int[size2];
+                System.out.println("Enter array elements:");
+                for (int i = 0; i < size2; i++) {
+                    arr2[i] = scanner.nextInt();
+                }
+                int[] reversed = tasks.reverseArray(arr2);
+                System.out.print("Reversed array: ");
+                for (int val : reversed) System.out.print(val + " ");
+                System.out.println();
                 break;
             case 3:
-                tasks.countElementOccurrences();
+                System.out.print("Enter array size: ");
+                int size3 = scanner.nextInt();
+                int[] arr3 = new int[size3];
+                System.out.println("Enter array elements:");
+                for (int i = 0; i < size3; i++) {
+                    arr3[i] = scanner.nextInt();
+                }
+                System.out.print("Enter element to count: ");
+                int element = scanner.nextInt();
+                System.out.println("Count: " + tasks.countElementOccurrences(arr3, element));
                 break;
             default:
                 System.out.println("Invalid choice.");
@@ -157,7 +221,7 @@ public class Main {
     }
 
     private static void methodTasksMenu(Scanner scanner) {
-        MethodTasks tasks = new MethodTasks(scanner);
+        MethodTasks tasks = new MethodTasks();
 
         System.out.println("\n===== Method Tasks =====");
         System.out.println("1. Check Palindrome");
@@ -170,13 +234,29 @@ public class Main {
 
         switch (choice) {
             case 1:
-                tasks.checkPalindrome();
+                System.out.print("Enter a word: ");
+                String word = scanner.nextLine();
+                System.out.println(tasks.checkPalindrome(word) ? "Palindrome" : "Not palindrome");
                 break;
             case 2:
-                tasks.calculateGCD();
+                System.out.print("Enter first number: ");
+                int a = scanner.nextInt();
+                System.out.print("Enter second number: ");
+                int b = scanner.nextInt();
+                System.out.println("GCD: " + tasks.calculateGCD(a, b));
                 break;
             case 3:
-                tasks.bubbleSort();
+                System.out.print("Enter array size: ");
+                int size = scanner.nextInt();
+                int[] arr = new int[size];
+                System.out.println("Enter array elements:");
+                for (int i = 0; i < size; i++) {
+                    arr[i] = scanner.nextInt();
+                }
+                tasks.bubbleSort(arr);
+                System.out.print("Sorted array: ");
+                for (int val : arr) System.out.print(val + " ");
+                System.out.println();
                 break;
             default:
                 System.out.println("Invalid choice.");
@@ -213,5 +293,4 @@ public class Main {
                 System.out.println("Invalid choice.");
         }
     }
-
 }

@@ -1,11 +1,8 @@
 package com.itproger;
 
-import java.util.Scanner;
-
-public record LoopTasks(Scanner scanner) {
+public class LoopTasks {
 
     public void multiplicationTable() {
-        System.out.println("Multiplication Table:");
         for (int i = 1; i <= 10; i++) {
             for (int j = 1; j <= 10; j++) {
                 System.out.printf("%4d", i * j);
@@ -14,29 +11,19 @@ public record LoopTasks(Scanner scanner) {
         }
     }
 
-    public void calculateFactorial() {
-        System.out.print("Enter a number to calculate factorial: ");
-        int number = scanner.nextInt();
+    public long calculateFactorial(int number) {
+        if (number < 0) throw new IllegalArgumentException("No factorial for negative");
         long factorial = 1;
-
-        for (int i = 1; i <= number; i++) {
-            factorial *= i;
-        }
-
-        System.out.println(number + "! = " + factorial);
+        for (int i = 1; i <= number; i++) factorial *= i;
+        return factorial;
     }
 
-    public void sumOfDigits() {
-        System.out.print("Enter a number: ");
-        int number = scanner.nextInt();
-        int sum = 0;
-        int tempNumber = Math.abs(number);
-
-        while (tempNumber > 0) {
-            sum += tempNumber % 10;
-            tempNumber /= 10;
+    public int sumOfDigits(int number) {
+        int sum = 0, n = Math.abs(number);
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
         }
-
-        System.out.println("Sum of digits in " + number + " is: " + sum);
+        return sum;
     }
 }

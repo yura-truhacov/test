@@ -1,26 +1,10 @@
 package com.itproger;
 
 public class FactorialCalculator {
-    public static long factorial(int n) {
-
-        if (n < 0) {
-            throw new IllegalArgumentException("Factorial is not defined for negative numbers");
-        }
-        if (n == 0 || n == 1) {
-            return 1;
-        }
-
-        return n * factorial(n - 1);
-    }
-
-    public static void main(String[] args) {
-
-        int number = 5;
-        try {
-            long result = factorial(number);
-            System.out.println("Factorial of " + number + " is: " + result);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+    public long calculateFactorial(int n) {
+        if (n < 0) throw new IllegalArgumentException("Факторіал не визначений для від’ємних чисел");
+        long fact = 1;
+        for (int i = 2; i <= n; i++) fact *= i;
+        return fact;
     }
 }
