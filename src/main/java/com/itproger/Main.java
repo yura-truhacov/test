@@ -19,7 +19,7 @@ public class Main {
             System.out.print("Choose a category (0-6): ");
 
             int category = scanner.nextInt();
-            scanner.nextLine(); // Очищуємо буфер
+            scanner.nextLine();
 
             switch (category) {
                 case 1:
@@ -43,7 +43,7 @@ public class Main {
                 case 0:
                     System.out.println("Goodbye!");
                     scanner.close();
-                    return; // Вихід з main
+                    return;
                 default:
                     System.out.println("Invalid choice. Try again.");
             }
